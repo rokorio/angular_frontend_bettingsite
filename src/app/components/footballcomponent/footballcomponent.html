@@ -1,0 +1,33 @@
+<div class="mx-4 mb-px box  p-4 ">
+  <table class="mt-auto bg-amber-50 ">
+    <th>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </th>
+    @for (game of matches; track $index) {
+    <tr>
+      <td>{{ game.id }}</td>
+      <td>{{ game.hometeam }}</td>
+      <td><b>vs</b></td>
+      <td>{{ game.awayteam }}</td>
+    </tr>
+    <tr>
+      <td>
+        <b>{{ game.matchdate }}</b>
+      </td>
+      <td>{{ game.oddhome }}</td>
+      <td>{{ game.odddraw }}</td>
+      <td>{{ game.oddaway }}</td>
+      <td (click)="matchClick($index)">
+        <button matFab aria-label="Example icon button with a delete icon">
+          <mat-icon aria-hidden="false">add</mat-icon>
+        </button>
+      </td>
+    </tr>
+
+    }
+  </table>
+</div>
